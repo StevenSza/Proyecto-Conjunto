@@ -67,7 +67,7 @@ function posiciones(n) {
 const POS = posiciones(RUTA.length);
 const corto = (nombre) => nombre.replace(/^Museo (del |de )?/, "");
 
-export default function Mesa3D({ abierto, onCajon, onCarta }) {
+export default function Mesa3D({ abierto, leidas = [], onCajon, onCarta }) {
   return (
     <div className="escena-marco">
       <div className={`escena ${abierto ? "abierta" : ""}`}>
@@ -113,6 +113,7 @@ export default function Mesa3D({ abierto, onCajon, onCarta }) {
 
             {RUTA.map((m, i) => {
               const [x, y, g] = POS[i];
+              const leida = Boolean(m.carta) && leidas.includes(m.museo);
               return (
                 <button
                   key={m.museo}
@@ -121,10 +122,10 @@ export default function Mesa3D({ abierto, onCajon, onCarta }) {
                   onClick={() => onCarta(i)}
                   tabIndex={abierto ? 0 : -1}
                   aria-hidden={!abierto}
-                  aria-label={`Carta ${i + 1}: ${m.museo}${m.carta ? "" : " (sellada)"}`}
+                  aria-label={`Carta ${i + 1}: ${m.museo}${!m.carta ? " (aún no llega)" : leida ? " (abierta)" : " (sobre cerrado)"}`}
                 >
                   <span className="pestana3d">{String(i + 1).padStart(2, "0")} · {corto(m.museo)}</span>
-                  {m.carta ? <Carta m={m} n={i + 1} semilla={i + 3} /> : <Sobre m={m} n={i + 1} />}
+                  <Sobre m={m} n={i + 1} estado={leida ? "abierto" : "cerrado"}>{leida && <Carta m={m} n={i + 1} semilla={i + 3} />}</Sobre>
                 </button>
               );
             })}

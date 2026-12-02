@@ -1,13 +1,59 @@
 "use client";
 // El expediente de la espada: un escritorio con un cajón lleno de cartas, una por museo.
-// Al abrir una carta se lee completa y se puede ir a ese museo.
-import { useCallback, useEffect, useState } from "react";
+// Cada carta llega en un sobre sellado: al romper el sello se abre, se lee completa y se puede ir a ese museo.
+import { useCallback, useEffect, useRef, useState } from "react";
 import Carta, { Sello, Sobre } from "./Carta";
 import { Tirador } from "./Ilustraciones";
 import Mesa3D from "./Mesa3D";
 import { EXPEDIENTE, RUTA } from "../data/expediente";
 
-function Visor({ i, onCerrar, onIr }) {
+// Cartas ya abiertas por quien visita (solo en su navegador; si no hay almacenamiento, empiezan cerradas)
+const LLAVE = "expediente-espada:leidas";
+function useLeidas() {
+  const [leidas, setLeidas] = useState([]);
+  useEffect(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(LLAVE) || "[]");
+      if (Array.isArray(v)) setLeidas(v);
+    } catch {}
+  }, []);
+  const marcar = useCallback((museo) => setLeidas((l) => {
+    if (l.includes(museo)) return l;
+    const nuevas = [...l, museo];
+    try { localStorage.setItem(LLAVE, JSON.stringify(nuevas)); } catch {}
+    return nuevas;
+  }), []);
+  return [leidas, marcar];
+}
+
+// Primero el sobre cerrado; al tocarlo se rompe el lacre, se levanta la solapa y sale la carta
+function CartaEnSobre({ m, n, leida, onLeer }) {
+  const [fase, setFase] = useState(leida ? "leida" : "sobre");
+  const [recien, setRecien] = useState(false);
+  const reloj = useRef();
+  useEffect(() => () => clearTimeout(reloj.current), []);
+  const abrir = () => {
+    if (fase !== "sobre") return;
+    const sinMovimiento = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    setFase("abriendo");
+    reloj.current = setTimeout(() => { setRecien(true); setFase("leida"); onLeer(m.museo); }, sinMovimiento ? 0 : 2000);
+  };
+  if (fase === "leida") {
+    return <div className={recien ? "despliega" : ""}><Carta m={m} n={n} semilla={n + 2} grande /></div>;
+  }
+  return (
+    <div className="visor-sobre">
+      <button className="sobre-boton" onClick={abrir} disabled={fase !== "sobre"} aria-label={`Romper el sello y abrir la carta del ${m.museo}`}>
+        <Sobre m={m} n={n} estado={fase === "abriendo" ? "abriendo" : "cerrado"}>
+          <Carta m={m} n={n} semilla={n + 2} />
+        </Sobre>
+      </button>
+      <p className="abrir-pista">{fase === "sobre" ? "Toca el sobre para romper el sello." : "Abriendo la carta…"}</p>
+    </div>
+  );
+}
+
+function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
   const m = RUTA[i];
   const anterior = i > 0 ? () => onIr(i - 1) : null;
   const siguiente = i < RUTA.length - 1 ? () => onIr(i + 1) : null;
@@ -32,7 +78,7 @@ function Visor({ i, onCerrar, onIr }) {
     <div className="visor" role="dialog" aria-modal="true" aria-label={`Carta ${i + 1}: ${m.museo}`} onClick={onCerrar}>
       <div className="visor-caja" onClick={(e) => e.stopPropagation()} key={i}>
         <button className="visor-cerrar" onClick={onCerrar} aria-label="Cerrar la carta">✕</button>
-        {m.carta ? <Carta m={m} n={i + 1} semilla={i + 3} grande /> : (
+        {m.carta ? <CartaEnSobre m={m} n={i + 1} leida={leidas.includes(m.museo)} onLeer={onLeer} /> : (
           <div className="visor-sellada">
             <Sobre m={m} n={i + 1} />
             <p>Esta carta todavía no llega al expediente. Cuando el equipo del {m.museo} la entregue, aparecerá aquí.</p>
@@ -51,6 +97,7 @@ function Visor({ i, onCerrar, onIr }) {
 export default function Expediente() {
   const [abierto, setAbierto] = useState(false);
   const [sel, setSel] = useState(null);
+  const [leidas, marcarLeida] = useLeidas();
   const abrir = useCallback((i) => { setAbierto(true); setSel(i); }, []);
   const conCarta = RUTA.filter((m) => m.carta).length;
 
@@ -66,7 +113,7 @@ export default function Expediente() {
           <p>{EXPEDIENTE.intro}</p>
           <p className="exp-cuenta">{conCarta} de {RUTA.length} cartas recibidas</p>
         </header>
-        <Mesa3D abierto={abierto} onCajon={() => setAbierto(!abierto)} onCarta={setSel} />
+        <Mesa3D abierto={abierto} leidas={leidas} onCajon={() => setAbierto(!abierto)} onCarta={setSel} />
         <div className="mandos-cajon">
           <button className="boton-cajon" onClick={() => setAbierto(!abierto)} aria-expanded={abierto} aria-controls="cajon3d">
             <Tirador />
@@ -100,7 +147,7 @@ export default function Expediente() {
         <p>Proyecto de Historia y Cultura Colombiana. Cada carta la escribió el equipo de guion de su museo; el recorrido sigue el orden de la espada.</p>
       </footer>
 
-      {sel !== null && <Visor i={sel} onCerrar={() => setSel(null)} onIr={setSel} />}
+      {sel !== null && <Visor i={sel} leidas={leidas} onLeer={marcarLeida} onCerrar={() => setSel(null)} onIr={setSel} />}
     </main>
   );
 }
