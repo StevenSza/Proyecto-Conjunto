@@ -59,7 +59,7 @@ export default function Expediente() {
       <div className="luz" aria-hidden="true" />
 
       {/* primera pantalla: el escenario completo, sin scroll */}
-      <section className="escenario" aria-label="Escritorio con el cajón de las cartas">
+      <section className={`escenario ${abierto ? "abierto" : ""}`} aria-label="Escritorio con el cajón de las cartas">
         <header className="exp-cabeza">
           <span className="exp-sello">Expediente · Confidential</span>
           <h1>{EXPEDIENTE.titulo}</h1>

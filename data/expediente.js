@@ -18,7 +18,7 @@ const MUSEO_NACIONAL =
 export const EXPEDIENTE = {
   titulo: "La espada de Bolívar",
   intro:
-    "Varios museos de Bogotá, una misma espada. Cada grupo del curso guardó en este cajón una carta: la razón de ser de la espada en su museo. Ábrelas en orden y sigue su rastro.",
+    "Varios museos de Bogotá, una misma espada. En este cajón hay una carta por cada museo, escrita por el grupo del curso que lo trabajó: cada una cuenta qué significa la espada en ese lugar. Ábrelas en orden y sigue su rastro de museo en museo.",
 };
 
 export const RUTA = [

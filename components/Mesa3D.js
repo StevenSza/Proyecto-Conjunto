@@ -117,7 +117,7 @@ export default function Mesa3D({ abierto, onCajon, onCarta }) {
                 <button
                   key={m.museo}
                   className="carta3d"
-                  style={{ left: u(x), top: u(y), width: u(CW), "--z": u(ZF + 0.06 + i * 0.05), "--g": `${g}deg` }}
+                  style={{ left: u(x), top: u(y), width: u(CW), "--z": u(ZF + 0.06 + i * 0.05), "--g": `${g}deg`, "--i": i }}
                   onClick={() => onCarta(i)}
                   tabIndex={abierto ? 0 : -1}
                   aria-hidden={!abierto}

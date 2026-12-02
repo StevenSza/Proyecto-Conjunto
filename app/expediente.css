@@ -103,9 +103,10 @@
 .escenario{position:relative;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;height:100vh;height:100svh;padding-block:clamp(14px,2.4vw,32px) 12px}
 .escena-marco{position:relative;container-type:size;min-height:0;margin-inline:calc(-1 * var(--margen));overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}
-.escena{--u:min(calc(100cqw / 76),calc(100cqh / 72));--cx:50%;position:absolute;inset:0;perspective:calc(190 * var(--u));perspective-origin:var(--cx) calc(50% - 24 * var(--u))}
+.escena{--u:min(calc(100cqw / 76),calc(100cqh / 72));--cx:50cqw;--zoom:54;position:absolute;inset:0;perspective:calc(190 * var(--u));
+  perspective-origin:var(--cx) calc(50% - 24 * var(--u));transition:perspective-origin 1.3s cubic-bezier(.65,0,.35,1)}
 .mundo{position:absolute;left:calc(var(--cx) - 31 * var(--u));top:calc(50% - 25.5 * var(--u));width:calc(62 * var(--u));height:calc(34 * var(--u));
-  transform-style:preserve-3d;transform:rotateX(52deg) rotateZ(-30deg);transition:transform 1.1s cubic-bezier(.25,.8,.25,1);
+  transform-style:preserve-3d;transform:translate3d(0,0,0) rotateX(52deg) rotateZ(-30deg) translate3d(0,0,0);transition:transform 1.3s cubic-bezier(.65,0,.35,1);
   /* el tablero: tablones de nogal con veta y la luz de la lámpara */
   background:
     radial-gradient(ellipse 55% 65% at 62% 38%,rgba(255,205,140,.26),transparent 72%),
@@ -203,25 +204,47 @@
   background:rgba(30,18,9,.75);color:#f3e6cc;font:500 1rem Fraunces,Georgia,serif;cursor:pointer;transition:border-color .2s,background .2s}
 .boton-cajon:hover{border-color:#e2bd6e;background:rgba(60,36,18,.85)}
 .boton-cajon .tirador-concha{width:54px}
-.mandos-cajon p{margin:0;font:italic .98rem/1.5 Lora,Georgia,serif;color:#cdb991}
+.mandos-cajon p{margin:0;font:italic .98rem/1.5 Lora,Georgia,serif;color:#cdb991;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 
 /* pantallas anchas: el título va arriba a la izquierda, sobre el piso vacío, y la mesa a la derecha */
 @media (min-width:1200px){
   .escenario{grid-template-rows:minmax(0,1fr);padding-block:0}
   .escenario .exp-cabeza{position:absolute;left:0;top:clamp(14px,2.4vw,32px);z-index:3;max-width:min(400px,29vw)}
   .escenario .exp-cabeza h1{font-size:clamp(2.6rem,4.2vw,4.2rem)}
-  .escena{--u:min(calc(100cqw / 92),calc(100cqh / 72));--cx:calc(100% - var(--margen) - 40 * var(--u))}
+  .escena{--u:min(calc(100cqw / 92),calc(100cqh / 72));--cx:calc(100cqw - var(--margen) - 40 * var(--u));--zoom:66}
+  .escenario .exp-cabeza{transition:opacity .5s,transform .5s}
+  .escenario.abierto .exp-cabeza{opacity:0;transform:translateX(-24px);pointer-events:none}
   .mandos-cajon{position:absolute;left:0;bottom:clamp(16px,4vh,40px);flex-direction:column;align-items:flex-start;text-align:left;max-width:300px}
 }
 /* pantallas medianas y celulares: título compacto arriba, mesa al centro y botón abajo */
 @media (max-width:1199px){
-  .escena{--u:min(calc(100cqw / 82),calc(100cqh / 72));--cx:47%}
+  .escena{--u:min(calc(100cqw / 82),calc(100cqh / 72));--cx:47cqw}
   .exp-sello{font-size:.72rem;padding:4px 12px}
   .exp-cabeza h1{font-size:clamp(2rem,6vw,3rem);margin:12px 0 8px}
   .exp-cabeza p{font-size:.98rem;line-height:1.5;max-width:640px}
   .exp-cabeza .exp-cuenta{margin-top:8px;font-size:.85rem}
   .mandos-cajon p{font-size:.9rem}
 }
+/* ---------- animación: el cajón sale y la cámara se acerca ----------
+   Al abrir: tirón del tirador, el cajón sale con un pequeño rebote, la cámara se acerca y gira
+   para mirar dentro, las cartas se asientan una tras otra y se enciende una luz cálida en el fieltro.
+   Al cerrar: primero se aleja la cámara y después entra el cajón. */
+.cajon3d{transition:transform .85s cubic-bezier(.55,0,.8,.25) .45s}
+.escena.abierta .cajon3d{transition:transform 1.25s cubic-bezier(.2,1.18,.35,1) .15s}
+.escena.abierta{perspective-origin:50% 50%;transition-duration:1.6s;transition-delay:.4s}
+.escena.abierta .mundo{
+  transform:translate3d(calc(50cqw - var(--cx)),calc(8.5 * var(--u)),calc(var(--zoom) * var(--u))) rotateX(40deg) rotateZ(-20deg)
+            translate3d(0,calc(-25.5 * var(--u)),calc(6.6 * var(--u)));
+  transition-duration:1.6s;transition-delay:.4s}
+.escena.abierta .carta3d{animation:carta-asienta .8s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(.6s + var(--i) * 80ms)}
+@keyframes carta-asienta{from{transform:translateZ(calc(var(--z) + 2.4 * var(--u))) rotateZ(calc(var(--g) * -2.5))}}
+.escena.abierta .cajon-frente3d .tirador-concha{animation:tiron .45s ease-out}
+@keyframes tiron{35%{transform:translateY(calc(.5 * var(--u))) scaleY(.82)}}
+.cajon-fondo::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(255,214,150,.24),transparent 70%)}
+.escena.abierta .cajon-fondo::after{opacity:1;transition:opacity 1s 1s}
+
 @media (prefers-reduced-motion:reduce){
-  .mundo,.cajon3d,.carta3d,.visor,.visor-caja{transition:none;animation:none}
+  .escena,.mundo,.cajon3d,.carta3d,.cajon-fondo::after,.visor,.visor-caja,.escenario .exp-cabeza{transition:none!important;animation:none!important}
+  .escena.abierta .carta3d,.escena.abierta .cajon-frente3d .tirador-concha{animation:none}
 }
