@@ -58,14 +58,14 @@ export default function Expediente() {
     <main className="escritorio">
       <div className="luz" aria-hidden="true" />
 
-      <header className="exp-cabeza">
-        <span className="exp-sello">Expediente · Confidential</span>
-        <h1>{EXPEDIENTE.titulo}</h1>
-        <p>{EXPEDIENTE.intro}</p>
-        <p className="exp-cuenta">{conCarta} de {RUTA.length} cartas recibidas</p>
-      </header>
-
-      <section className="mesa-seccion" aria-label="Escritorio con el cajón de las cartas">
+      {/* primera pantalla: el escenario completo, sin scroll */}
+      <section className="escenario" aria-label="Escritorio con el cajón de las cartas">
+        <header className="exp-cabeza">
+          <span className="exp-sello">Expediente · Confidential</span>
+          <h1>{EXPEDIENTE.titulo}</h1>
+          <p>{EXPEDIENTE.intro}</p>
+          <p className="exp-cuenta">{conCarta} de {RUTA.length} cartas recibidas</p>
+        </header>
         <Mesa3D abierto={abierto} onCajon={() => setAbierto(!abierto)} onCarta={setSel} />
         <div className="mandos-cajon">
           <button className="boton-cajon" onClick={() => setAbierto(!abierto)} aria-expanded={abierto} aria-controls="cajon3d">

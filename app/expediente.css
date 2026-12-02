@@ -2,7 +2,7 @@
 .escritorio{
   --rojo:#a3191f;--rojo2:#c9353a;--papel:#efd9a9;--tinta:#2b241c;--bronce:#b8955a;--crema:#f3e6cc;--tenue2:#d6c4a3;
   position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
-  padding:clamp(28px,5vw,64px) clamp(16px,5vw,72px) 40px;color:var(--crema);
+  --margen:clamp(16px,5vw,72px);padding:0 var(--margen) 40px;color:var(--crema);
   background:radial-gradient(ellipse 80% 70% at 58% 52%,#2a190e,#160d07 75%,#0f0805);
 }
 .luz{position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -98,10 +98,13 @@
 
 /* ============ La mesa en 3D: plano picado en diagonal ============ */
 /* Todo se mide en --u (1 % del ancho de la escena); las piezas las arma components/Mesa3D.js */
-.mesa-seccion{position:relative;z-index:2;margin-top:clamp(-140px,-9vw,0px)}
-.escena-marco{position:relative;container-type:inline-size;max-width:1180px;margin:0 auto}
-.escena{--u:1cqw;--cx:58%;position:relative;height:calc(66 * var(--u));perspective:calc(190 * var(--u));perspective-origin:var(--cx) 18%}
-.mundo{position:absolute;left:calc(var(--cx) - 31 * var(--u));top:calc(8 * var(--u));width:calc(62 * var(--u));height:calc(34 * var(--u));
+/* La primera pantalla es el escenario: título, mesa y botón caben en el alto de la ventana.
+   --u se calcula para que la mesa (con el cajón abierto) quepa a lo ancho y a lo alto. */
+.escenario{position:relative;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;height:100vh;height:100svh;padding-block:clamp(14px,2.4vw,32px) 12px}
+.escena-marco{position:relative;container-type:size;min-height:0;margin-inline:calc(-1 * var(--margen));overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}
+.escena{--u:min(calc(100cqw / 76),calc(100cqh / 72));--cx:50%;position:absolute;inset:0;perspective:calc(190 * var(--u));perspective-origin:var(--cx) calc(50% - 24 * var(--u))}
+.mundo{position:absolute;left:calc(var(--cx) - 31 * var(--u));top:calc(50% - 25.5 * var(--u));width:calc(62 * var(--u));height:calc(34 * var(--u));
   transform-style:preserve-3d;transform:rotateX(52deg) rotateZ(-30deg);transition:transform 1.1s cubic-bezier(.25,.8,.25,1);
   /* el tablero: tablones de nogal con veta y la luz de la lámpara */
   background:
@@ -111,7 +114,6 @@
     repeating-linear-gradient(-.8deg,rgba(255,235,200,.035) 0 1px,transparent 1px calc(2.3 * var(--u))),
     linear-gradient(90deg,#6e4429,#5d3920 55%,#6a4127);
   box-shadow:inset 0 0 0 calc(.25 * var(--u)) rgba(255,220,170,.14),inset 0 0 calc(3 * var(--u)) rgba(0,0,0,.35)}
-.escena.abierta .mundo{transform:translateY(calc(-5 * var(--u))) rotateX(48deg) rotateZ(-30deg)}
 .mundo .p3{position:absolute;box-sizing:border-box}
 .p3>svg{display:block;width:100%;height:100%}
 .cajon3d,.estuche3d{position:absolute;transform-style:preserve-3d}
@@ -196,16 +198,29 @@
   background:radial-gradient(circle at 50% 60%,#5a3f15 0 calc(.18 * var(--u)),transparent calc(.2 * var(--u))),linear-gradient(#f1d793,#b8913f 60%,#7d5d24)}
 
 /* mandos bajo la mesa */
-.mandos-cajon{position:relative;display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;max-width:1180px;margin:clamp(-36px,-2vw,-8px) auto 0;text-align:center}
+.mandos-cajon{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;text-align:center}
 .boton-cajon{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border:1px solid rgba(226,189,110,.45);border-radius:40px;
   background:rgba(30,18,9,.75);color:#f3e6cc;font:500 1rem Fraunces,Georgia,serif;cursor:pointer;transition:border-color .2s,background .2s}
 .boton-cajon:hover{border-color:#e2bd6e;background:rgba(60,36,18,.85)}
 .boton-cajon .tirador-concha{width:54px}
 .mandos-cajon p{margin:0;font:italic .98rem/1.5 Lora,Georgia,serif;color:#cdb991}
 
-@media (max-width:900px){
-  .mesa-seccion{margin-top:8px}
-  .escena{--u:1.32cqw;--cx:50%;height:calc(70 * var(--u))}
+/* pantallas anchas: el título va arriba a la izquierda, sobre el piso vacío, y la mesa a la derecha */
+@media (min-width:1200px){
+  .escenario{grid-template-rows:minmax(0,1fr);padding-block:0}
+  .escenario .exp-cabeza{position:absolute;left:0;top:clamp(14px,2.4vw,32px);z-index:3;max-width:min(400px,29vw)}
+  .escenario .exp-cabeza h1{font-size:clamp(2.6rem,4.2vw,4.2rem)}
+  .escena{--u:min(calc(100cqw / 92),calc(100cqh / 72));--cx:calc(100% - var(--margen) - 40 * var(--u))}
+  .mandos-cajon{position:absolute;left:0;bottom:clamp(16px,4vh,40px);flex-direction:column;align-items:flex-start;text-align:left;max-width:300px}
+}
+/* pantallas medianas y celulares: título compacto arriba, mesa al centro y botón abajo */
+@media (max-width:1199px){
+  .escena{--u:min(calc(100cqw / 82),calc(100cqh / 72));--cx:47%}
+  .exp-sello{font-size:.72rem;padding:4px 12px}
+  .exp-cabeza h1{font-size:clamp(2rem,6vw,3rem);margin:12px 0 8px}
+  .exp-cabeza p{font-size:.98rem;line-height:1.5;max-width:640px}
+  .exp-cabeza .exp-cuenta{margin-top:8px;font-size:.85rem}
+  .mandos-cajon p{font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){
   .mundo,.cajon3d,.carta3d,.visor,.visor-caja{transition:none;animation:none}
