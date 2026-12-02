@@ -1,75 +1,75 @@
-// Ilustraciones del escritorio del expediente: el estuche vacío de la espada, la lupa,
+// Ilustraciones del escritorio del expediente: piezas del estuche vacío de la espada, la lupa,
 // la libreta con notas del caso, la pluma, la bocallave y el tirador del cajón.
 // Dibujadas en SVG con degradados suaves, en la misma paleta cálida de la página.
 
-// ---------- Estuche de la espada, abierto y vacío ----------
-export function Estuche() {
-  // hueco con la forma del sable: hoja curva, travesaño, guardamano, mango y pomo
-  const hueco = "M128 196 L300 191 Q 400 186 452 168 Q 404 199 300 205 L128 208 Z";
+// ---------- Estuche de la espada (piezas para la mesa en 3D) ----------
+// Fondo de terciopelo visto desde arriba, con el hueco del sable: está vacío
+export function Terciopelo() {
+  const hoja = "M98 86 L270 81 Q 370 76 422 58 Q 374 89 270 95 L98 98 Z";
   return (
-    <svg className="estuche" viewBox="0 0 540 330" role="img" aria-label="Estuche de la espada, abierto y vacío">
+    <svg viewBox="0 0 456 176" preserveAspectRatio="none" role="img" aria-label="Estuche de la espada, vacío">
       <defs>
-        <linearGradient id="est-madera" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6a4429" /><stop offset=".55" stopColor="#4a2d1a" /><stop offset="1" stopColor="#2f1b0f" />
-        </linearGradient>
-        <linearGradient id="est-tapa" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a2314" /><stop offset="1" stopColor="#5a3820" />
-        </linearGradient>
-        <radialGradient id="est-terciopelo" cx="50%" cy="40%" r="75%">
-          <stop offset="0" stopColor="#9e2429" /><stop offset=".7" stopColor="#6a1317" /><stop offset="1" stopColor="#430a0d" />
+        <radialGradient id="ter-fondo" cx="45%" cy="40%" r="75%">
+          <stop offset="0" stopColor="#a8282e" /><stop offset=".65" stopColor="#6c1418" /><stop offset="1" stopColor="#3b070a" />
         </radialGradient>
-        <radialGradient id="est-terciopelo-tapa" cx="50%" cy="80%" r="80%">
-          <stop offset="0" stopColor="#8a1d22" /><stop offset="1" stopColor="#4a0b0e" />
-        </radialGradient>
-        <linearGradient id="est-bronce" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f1d793" /><stop offset=".5" stopColor="#b8913f" /><stop offset="1" stopColor="#7d5d24" />
-        </linearGradient>
-        <filter id="est-hundido" x="-5%" y="-30%" width="110%" height="160%">
+        <filter id="ter-hundido" x="-5%" y="-30%" width="110%" height="160%">
           <feOffset dx="0" dy="3" /><feGaussianBlur stdDeviation="2.5" result="s" />
           <feComposite in="SourceGraphic" in2="s" operator="over" />
         </filter>
       </defs>
-
-      {/* tapa abierta, acolchada */}
-      <path d="M44 22 H496 L474 118 H66 Z" fill="url(#est-tapa)" />
-      <path d="M60 34 H480 L462 110 H78 Z" fill="url(#est-terciopelo-tapa)" />
-      {[0.2, 0.4, 0.6, 0.8].map((t) => (
-        <line key={t} x1={60 + 420 * t} y1="34" x2={78 + 384 * t} y2="110" stroke="#3a0709" strokeOpacity=".45" strokeWidth="1.2" />
-      ))}
-      <line x1="69" y1="72" x2="471" y2="72" stroke="#3a0709" strokeOpacity=".45" strokeWidth="1.2" />
-      {[0.2, 0.4, 0.6, 0.8].flatMap((t) => [53, 91].map((y) => (
-        <circle key={`${t}${y}`} cx={69 + 402 * t} cy={y} r="2.2" fill="#c79a45" />
-      )))}
-
-      {/* caja */}
-      <rect x="22" y="118" width="496" height="190" rx="12" fill="url(#est-madera)" />
-      {[150, 190, 236, 276].map((y) => (
-        <path key={y} d={`M30 ${y} q 120 -6 240 0 t 240 0`} stroke="#000" strokeOpacity=".12" strokeWidth="2" fill="none" />
-      ))}
-      <rect x="40" y="134" width="460" height="158" rx="6" fill="url(#est-terciopelo)" />
-      <rect x="40" y="134" width="460" height="158" rx="6" fill="none" stroke="#2a0507" strokeOpacity=".6" strokeWidth="6" />
-
-      {/* el hueco de la espada: está vacío */}
-      <g filter="url(#est-hundido)">
-        <path d={hueco} fill="#2a0406" />
-        <rect x="114" y="170" width="12" height="62" rx="5" fill="#2a0406" />
-        <path d="M120 176 Q 96 150 78 176 Q 64 202 82 220" stroke="#2a0406" strokeWidth="9" fill="none" strokeLinecap="round" />
-        <rect x="74" y="190" width="44" height="20" rx="9" fill="#2a0406" />
-        <circle cx="68" cy="200" r="13" fill="#2a0406" />
+      <rect width="456" height="176" fill="url(#ter-fondo)" />
+      {[44, 132].map((y) => <path key={y} d={`M0 ${y} q 114 -8 228 0 t 228 0`} stroke="#2a0406" strokeOpacity=".22" strokeWidth="3" fill="none" />)}
+      <g filter="url(#ter-hundido)">
+        <path d={hoja} fill="#220305" />
+        <rect x="84" y="60" width="12" height="62" rx="5" fill="#220305" />
+        <path d="M90 66 Q 66 40 48 66 Q 34 92 52 110" stroke="#220305" strokeWidth="9" fill="none" strokeLinecap="round" />
+        <rect x="44" y="80" width="44" height="20" rx="9" fill="#220305" />
+        <circle cx="38" cy="90" r="13" fill="#220305" />
       </g>
-      <path d={hueco} fill="none" stroke="#c94a4f" strokeOpacity=".35" strokeWidth="1.5" transform="translate(0 2)" />
+      <path d={hoja} fill="none" stroke="#d65a5f" strokeOpacity=".4" strokeWidth="1.5" transform="translate(0 2)" />
+    </svg>
+  );
+}
 
-      {/* bisagras, esquineros y cierre de bronce */}
-      {[150, 370].map((x) => <rect key={x} x={x} y="108" width="34" height="16" rx="3" fill="url(#est-bronce)" />)}
-      {[[22, 118, 0], [518, 118, 90], [518, 308, 180], [22, 308, 270]].map(([x, y, r]) => (
-        <path key={`${x}${y}`} d="M0 0 h24 a4 4 0 0 1 -4 4 h-16 v16 a4 4 0 0 1 -4 4 z" fill="url(#est-bronce)" transform={`translate(${x} ${y}) rotate(${r})`} />
-      ))}
-      <rect x="254" y="294" width="32" height="22" rx="4" fill="url(#est-bronce)" />
-      <circle cx="270" cy="305" r="3" fill="#5a3f15" />
+// Cara interior de la tapa: marco de madera y terciopelo capitoné con botones
+export function TapaAcolchada() {
+  const cols = [0, 1, 2, 3, 4, 5, 6, 7];
+  return (
+    <svg viewBox="0 0 480 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="tapa-madera" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5a3820" /><stop offset="1" stopColor="#3a2314" />
+        </linearGradient>
+        <radialGradient id="tapa-terciopelo" cx="50%" cy="85%" r="90%">
+          <stop offset="0" stopColor="#9a2328" /><stop offset=".7" stopColor="#62111a" /><stop offset="1" stopColor="#3a070b" />
+        </radialGradient>
+        <clipPath id="tapa-dentro"><rect x="16" y="16" width="448" height="168" rx="4" /></clipPath>
+      </defs>
+      <rect width="480" height="200" rx="8" fill="url(#tapa-madera)" />
+      <rect x="16" y="16" width="448" height="168" rx="4" fill="url(#tapa-terciopelo)" />
+      <g clipPath="url(#tapa-dentro)" stroke="#2a0406" strokeOpacity=".5" strokeWidth="2">
+        {cols.map((k) => <line key={`a${k}`} x1={-80 + k * 80} y1="16" x2={-80 + k * 80 + 168} y2="184" />)}
+        {cols.map((k) => <line key={`b${k}`} x1={-80 + k * 80 + 168} y1="16" x2={-80 + k * 80} y2="184" />)}
+      </g>
+      {cols.flatMap((k) => [58, 142].map((y) => {
+        const x = -80 + k * 80 + (y === 58 ? 42 : 126);
+        return x > 24 && x < 456 ? <circle key={`${k}${y}`} cx={x} cy={y} r="4" fill="#d1a24d" stroke="#5a3f15" strokeWidth="1" /> : null;
+      }))}
+      {cols.flatMap((k) => {
+        const x = -80 + k * 80 + 84;
+        return x > 24 && x < 456 ? [<circle key={`c${k}`} cx={x} cy="100" r="4" fill="#d1a24d" stroke="#5a3f15" strokeWidth="1" />] : [];
+      })}
+      {[110, 340].map((x) => <rect key={x} x={x} y="186" width="30" height="14" rx="3" fill="#c9a250" />)}
+    </svg>
+  );
+}
 
-      {/* etiqueta de evidencia atada al cierre */}
-      <path d="M270 306 C 300 320 330 312 352 300" stroke="#e9dcc0" strokeWidth="1.6" fill="none" />
-      <g transform="translate(350 276) rotate(-9)">
+// Etiqueta de evidencia, acostada sobre la mesa, con su cuerda
+export function Etiqueta() {
+  return (
+    <svg viewBox="0 0 150 60" aria-hidden="true">
+      <path d="M0 18 C 14 10 26 30 40 26" stroke="#e9dcc0" strokeWidth="1.6" fill="none" />
+      <g transform="translate(36 4)">
         <path d="M0 8 L14 0 H112 V52 H14 L0 44 Z" fill="#ead7ad" stroke="#b89b6a" strokeWidth="1" />
         <circle cx="12" cy="26" r="4" fill="#4a2d1a" />
         <text x="66" y="20" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="10" fill="#6a1418" letterSpacing="1.5">EVIDENCIA</text>

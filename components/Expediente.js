@@ -3,7 +3,8 @@
 // Al abrir una carta se lee completa y se puede ir a ese museo.
 import { useCallback, useEffect, useState } from "react";
 import Carta, { Sello, Sobre } from "./Carta";
-import { Bocallave, Estuche, Libreta, Lupa, Pluma, Tirador } from "./Ilustraciones";
+import { Tirador } from "./Ilustraciones";
+import Mesa3D from "./Mesa3D";
 import { EXPEDIENTE, RUTA } from "../data/expediente";
 
 function Visor({ i, onCerrar, onIr }) {
@@ -56,13 +57,6 @@ export default function Expediente() {
   return (
     <main className="escritorio">
       <div className="luz" aria-hidden="true" />
-      <div className="mesa" aria-hidden="false">
-        <Estuche />
-        <Lupa />
-        <span className="mancha-cafe" aria-hidden="true" />
-        <Libreta />
-        <Pluma />
-      </div>
 
       <header className="exp-cabeza">
         <span className="exp-sello">Expediente · Confidential</span>
@@ -71,31 +65,14 @@ export default function Expediente() {
         <p className="exp-cuenta">{conCarta} de {RUTA.length} cartas recibidas</p>
       </header>
 
-      <section className={`cajon ${abierto ? "abierto" : ""}`} aria-label="Cajón con las cartas de cada museo">
-        <div className="cajon-interior" aria-hidden={!abierto}>
-          <ul className="fichas">
-            {RUTA.map((m, i) => (
-              <li key={m.museo} style={{ "--giro": `${(i % 2 ? 1 : -1) * (1 + (i % 3))}deg`, "--retraso": `${i * 70}ms` }}>
-                <button className="ficha" onClick={() => setSel(i)} tabIndex={abierto ? 0 : -1} aria-label={`Carta ${i + 1}: ${m.museo}${m.carta ? "" : " (sellada)"}`}>
-                  <span className="ficha-pestana">{String(i + 1).padStart(2, "0")} · {m.museo}</span>
-                  {m.carta ? (
-                    <span className="ficha-mini"><Carta m={m} n={i + 1} semilla={i + 3} /></span>
-                  ) : (
-                    <span className="ficha-mini sellada"><Sobre m={m} n={i + 1} /></span>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="cajon-frente">
-          <div className="cajon-etiqueta"><span>Archivo</span><b>La espada de Bolívar</b></div>
-          <button className="cajon-tirador" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>
+      <section className="mesa-seccion" aria-label="Escritorio con el cajón de las cartas">
+        <Mesa3D abierto={abierto} onCajon={() => setAbierto(!abierto)} onCarta={setSel} />
+        <div className="mandos-cajon">
+          <button className="boton-cajon" onClick={() => setAbierto(!abierto)} aria-expanded={abierto} aria-controls="cajon3d">
             <Tirador />
             {abierto ? "Cerrar el cajón" : "Abrir el cajón"}
           </button>
-          <Bocallave />
-          {["si", "sd", "ii", "id"].map((e) => <span key={e} className={`esquinero ${e}`} aria-hidden="true" />)}
+          <p>{abierto ? "Toca una carta para leerla completa." : "Las cartas de cada museo están guardadas en el cajón del escritorio."}</p>
         </div>
       </section>
 
