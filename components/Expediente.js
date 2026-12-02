@@ -1,7 +1,7 @@
 "use client";
 // El expediente de la espada: un escritorio con un cajón lleno de cartas, una por museo.
 // Cada carta llega en un sobre sellado: al romper el sello se abre, se lee completa y se puede ir a ese museo.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Carta, { Sello, Sobre } from "./Carta";
 import { Tirador } from "./Ilustraciones";
 import Mesa3D from "./Mesa3D";
@@ -53,8 +53,44 @@ function CartaEnSobre({ m, n, leida, onLeer }) {
   );
 }
 
+// Ajusta la carta abierta para que ella y los botones de abajo quepan en la pantalla, sin scroll.
+// Primero achica un poco la letra (hasta 74 %); si aún no cabe, achica la carta completa.
+// Todo en la carta se mide en cqw, así que su alto crece en proporción a su ancho.
+function useCartaQueQuepa(caja, i) {
+  useLayoutEffect(() => {
+    const c = caja.current;
+    if (!c) return;
+    const ajustar = () => {
+      const carta = c.querySelector(".carta-sombra.grande");
+      c.style.width = "";
+      if (!carta) return;
+      carta.style.setProperty("--escala", "1");
+      const visor = c.parentElement;
+      const cs = getComputedStyle(visor);
+      const resto = c.offsetHeight - carta.offsetHeight; // botones y márgenes
+      const libre = visor.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - resto - 6;
+      const maximo = Math.min(900, visor.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      c.style.width = `${maximo}px`;
+      let escala = 1;
+      for (let k = 0; k < 4 && carta.offsetHeight > libre && escala > 0.74; k++) {
+        escala = Math.max(0.74, escala * Math.sqrt(libre / carta.offsetHeight) * 0.98);
+        carta.style.setProperty("--escala", escala.toFixed(3));
+      }
+      if (carta.offsetHeight > libre) c.style.width = `${Math.max(260, Math.floor((maximo * libre) / carta.offsetHeight))}px`;
+    };
+    ajustar();
+    const cambios = new MutationObserver(ajustar); // del sobre a la carta abierta
+    cambios.observe(c, { childList: true, subtree: true });
+    window.addEventListener("resize", ajustar);
+    document.fonts?.ready.then(ajustar);
+    return () => { cambios.disconnect(); window.removeEventListener("resize", ajustar); };
+  }, [caja, i]);
+}
+
 function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
   const m = RUTA[i];
+  const caja = useRef();
+  useCartaQueQuepa(caja, i);
   const anterior = i > 0 ? () => onIr(i - 1) : null;
   const siguiente = i < RUTA.length - 1 ? () => onIr(i + 1) : null;
 
@@ -76,7 +112,7 @@ function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
 
   return (
     <div className="visor" role="dialog" aria-modal="true" aria-label={`Carta ${i + 1}: ${m.museo}`} onClick={onCerrar}>
-      <div className="visor-caja" onClick={(e) => e.stopPropagation()} key={i}>
+      <div className="visor-caja" ref={caja} onClick={(e) => e.stopPropagation()} key={i}>
         <button className="visor-cerrar" onClick={onCerrar} aria-label="Cerrar la carta">✕</button>
         {m.carta ? <CartaEnSobre m={m} n={i + 1} leida={leidas.includes(m.museo)} onLeer={onLeer} /> : (
           <div className="visor-sellada">

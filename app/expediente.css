@@ -35,19 +35,36 @@
 .sello-museo span{display:block;font-weight:600;font-size:1.45cqw;text-transform:uppercase;letter-spacing:.05em}
 .carta-razon{justify-self:end;margin:0;font:700 3.3cqw Oswald,"Arial Narrow",sans-serif;color:var(--rojo);letter-spacing:.07em;text-transform:uppercase}
 .carta-texto{position:relative;z-index:1;margin-top:5.2cqw;padding-left:1cqw}
-.carta-texto p{margin:0;font:italic 400 3.05cqw/1.66 Lora,Georgia,serif}
+/* tamaños de letra: --t texto, --tp preguntas; --escala la ajusta el visor para que la carta quepa en pantalla */
+.carta{--t:3.05cqw;--tp:3.05cqw}
+.carta.larga{--t:2.55cqw;--tp:2.6cqw}
+.carta.manuscrita{--t:3.9cqw;--tp:3.8cqw}
+.carta.manuscrita.larga{--t:3.35cqw}
+.carta-texto p{margin:0;font:italic 400 calc(var(--t) * var(--escala,1))/1.66 Lora,Georgia,serif}
 .carta-preguntas{position:relative;z-index:1;margin-top:3.4cqw;text-align:center;padding-right:12cqw}
-.carta-preguntas p{margin:0;font:italic 400 3.05cqw/1.55 Lora,Georgia,serif;color:var(--rojo)}
+.carta-preguntas p{margin:0;font:italic 400 calc(var(--tp) * var(--escala,1))/1.55 Lora,Georgia,serif;color:var(--rojo)}
 /* firma, textos largos, letra manuscrita y cartas que crecen en el visor */
-.carta-firma{position:relative;z-index:1;margin:2.2cqw 0 0;padding-right:4cqw;text-align:right;font:italic 400 2.7cqw Lora,Georgia,serif}
+.carta-firma{position:relative;z-index:1;margin:2.2cqw 0 0;padding-right:4cqw;text-align:right;font:italic 400 calc(2.7cqw * var(--escala,1)) Lora,Georgia,serif}
 .carta.larga .carta-texto{margin-top:4cqw}
-.carta.larga .carta-texto p{font-size:2.55cqw;line-height:1.5;margin-bottom:1.3cqw}
+.carta.larga .carta-texto p{line-height:1.5;margin-bottom:1.3cqw}
 .carta.larga .carta-preguntas{margin-top:1.6cqw}
-.carta.larga .carta-preguntas p{font-size:2.6cqw}
-.carta.manuscrita .carta-texto p{font:500 3.9cqw/1.4 Caveat,"Segoe Print",cursive}
-.carta.manuscrita.larga .carta-texto p{font-size:3.35cqw;line-height:1.38;margin-bottom:.9cqw}
-.carta.manuscrita .carta-preguntas p{font:500 3.8cqw/1.35 Caveat,"Segoe Print",cursive}
-.carta-sombra.grande .carta{aspect-ratio:auto;min-height:calc(100cqw / 1.35);padding-bottom:12cqw}
+.carta.manuscrita .carta-texto p{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-weight:500;line-height:1.4}
+.carta.manuscrita.larga .carta-texto p{line-height:1.38;margin-bottom:.9cqw}
+.carta.manuscrita .carta-preguntas p{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-weight:500;line-height:1.35}
+.carta-sombra.grande .carta{aspect-ratio:auto;padding-bottom:10cqw}
+/* en pantallas anchas las cartas largas van en dos columnas: así caben sin scroll con letra más grande */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .carta-sombra.grande .carta.larga .carta-texto{columns:2;column-gap:5cqw}
+  .carta-sombra.grande .carta.larga .carta-texto p{break-inside:auto}
+}
+/* cartas largas abiertas: menos espacio alrededor para que el texto sea más grande */
+.carta-sombra.grande .carta.larga{padding:4.5% 7% 6.5cqw}
+.carta-sombra.grande .carta.larga .sello{width:10cqw}
+.carta-sombra.grande .carta.larga .carta-texto{margin-top:2.6cqw}
+.carta-sombra.grande .carta.larga .carta-preguntas{margin-top:1cqw}
+.carta-sombra.grande .carta.larga .carta-firma{margin-top:.8cqw;padding-right:27cqw}
+.carta-sombra.grande .carta.larga .carta-preguntas{padding:0 10cqw}
+.carta-sombra.grande .carta.larga .cinta.abajo{bottom:1.5%}
 .carta-imagen{display:block;width:100%;margin-top:3cqw}
 .confidencial{position:absolute;z-index:1;right:6%;bottom:7%;border:.42cqw solid var(--rojo);color:var(--rojo);font:700 2.5cqw Oswald,"Arial Narrow",sans-serif;padding:.4cqw 1.4cqw;text-transform:uppercase;letter-spacing:.03em;transform:rotate(-2deg)}
 .carta-num{position:absolute;z-index:1;left:8%;bottom:6.5%;font:1.7cqw "Special Elite",monospace;color:rgba(70,45,22,.62)}
@@ -73,7 +90,7 @@
 .visor-cerrar{position:absolute;right:0;top:-48px;width:40px;height:40px;border:1px solid rgba(243,230,204,.3);background:rgba(20,12,6,.6);color:var(--crema);font-size:1rem;cursor:pointer}
 .visor-cerrar:hover{border-color:#e2bd6e;color:#e2bd6e}
 .visor-sellada{display:flex;flex-direction:column;align-items:center;gap:18px}
-.visor-sellada .sobre{width:min(520px,88vw)}
+.visor-sellada .sobre{width:min(520px,88vw,calc((100svh - 340px) * 1.35))}
 .visor-sellada p{max-width:480px;margin:0;text-align:center;font:italic 1rem/1.55 Lora,Georgia,serif;color:#e2d2b4}
 .visor-mandos{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px}
 .visor-mandos>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,230,204,.35);background:rgba(20,12,6,.6);color:var(--crema);font-size:1.15rem;cursor:pointer}
@@ -321,7 +338,6 @@
 .sobre-boton:disabled{cursor:default}
 .sobre-boton:focus-visible{outline:2px solid #e2bd6e;outline-offset:8px}
 .abrir-pista{margin:0;font:italic 1rem/1.5 Lora,Georgia,serif;color:#e2d2b4}
-.visor-sellada .sobre{width:min(520px,88vw)}
 .despliega{animation:carta-despliega .55s cubic-bezier(.2,.8,.25,1) both}
 @keyframes carta-despliega{from{transform:translateY(-14%) scale(.6);opacity:.3}}
 @media (prefers-reduced-motion:reduce){
