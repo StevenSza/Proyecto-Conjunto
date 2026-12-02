@@ -1,0 +1,173 @@
+/* ============ El expediente de la espada ============ */
+.escritorio{
+  --rojo:#a3191f;--rojo2:#c9353a;--papel:#efd9a9;--tinta:#2b241c;--bronce:#b8955a;--crema:#f3e6cc;--tenue2:#d6c4a3;
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
+  padding:clamp(28px,5vw,64px) clamp(16px,5vw,72px) 40px;color:var(--crema);
+  background:
+    repeating-linear-gradient(92deg,rgba(0,0,0,.09) 0 2px,transparent 2px 19px),
+    repeating-linear-gradient(88deg,rgba(255,255,255,.025) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 60px,rgba(255,255,255,.015) 60px 140px),
+    linear-gradient(180deg,#43281a,#2a170c 70%,#20120a);
+}
+.luz{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 55% 45% at 26% 10%,rgba(255,196,120,.33),transparent 70%),
+             radial-gradient(ellipse 120% 70% at 50% 115%,rgba(0,0,0,.6),transparent 60%)}
+
+.estuche{position:absolute;right:clamp(16px,5vw,90px);top:clamp(30px,5vw,64px);width:min(380px,33vw);transform:rotate(4deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.lupa{position:absolute;right:clamp(60px,24vw,420px);top:clamp(170px,17vw,240px);width:92px;transform:rotate(-24deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+
+.exp-cabeza{position:relative;max-width:620px}
+.exp-sello{display:inline-block;font-family:"Special Elite",monospace;color:#8e1418;background:#ead7ad;border:2px solid #8e1418;outline:1px solid #ead7ad;padding:5px 14px;transform:rotate(-3deg);letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+.exp-cabeza h1{font:600 clamp(2.6rem,6.2vw,4.8rem)/1 Fraunces,Georgia,serif;margin:18px 0 16px;color:#f8ecd4;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.exp-cabeza p{margin:0;font:italic 400 1.12rem/1.6 Lora,Georgia,serif;color:#e6d6b8;max-width:560px}
+.exp-cabeza .exp-cuenta{margin-top:14px;font:400 .95rem "Special Elite",monospace;color:#e2bd6e}
+
+/* ---------- la carta ---------- */
+.carta-sombra{container-type:inline-size;width:100%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45))}
+.carta{position:relative;aspect-ratio:1.35;padding:6.5% 8% 6%;color:var(--tinta);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%,#f4dfb0 0%,#e8c88e 52%,#d4a764 100%)}
+.carta::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>")}
+.carta-grietas{position:absolute;left:0;top:0;width:100%;height:42%;pointer-events:none}
+.carta-grietas path{fill:none;stroke:rgba(110,72,38,.38);stroke-width:.22}
+.cinta{position:absolute;width:15cqw;height:4.6cqw;z-index:2;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.16);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 .55cqw,rgba(240,236,224,.45) .55cqw 1.1cqw)}
+.cinta.arriba{right:1%;top:5%;transform:rotate(40deg)}
+.cinta.abajo{left:2%;bottom:11%;transform:rotate(-42deg)}
+.carta-cabeza{position:relative;z-index:1;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:2cqw}
+.carta .sello{width:12.5cqw;height:auto;transform:rotate(-10deg);filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.35))}
+.sello-museo{border:.42cqw solid var(--rojo);outline:.22cqw solid var(--rojo);outline-offset:.55cqw;padding:.5cqw 1.6cqw .7cqw;color:var(--rojo);text-align:center;transform:rotate(-1.5deg);font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.05}
+.sello-museo b{display:block;font-weight:700;font-size:3.7cqw;text-transform:uppercase;letter-spacing:.01em}
+.sello-museo span{display:block;font-weight:600;font-size:1.45cqw;text-transform:uppercase;letter-spacing:.05em}
+.carta-razon{justify-self:end;margin:0;font:700 3.3cqw Oswald,"Arial Narrow",sans-serif;color:var(--rojo);letter-spacing:.07em;text-transform:uppercase}
+.carta-texto{position:relative;z-index:1;margin-top:5.2cqw;padding-left:1cqw}
+.carta-texto p{margin:0;font:italic 400 3.05cqw/1.66 Lora,Georgia,serif}
+.carta-preguntas{position:relative;z-index:1;margin-top:3.4cqw;text-align:center;padding-right:12cqw}
+.carta-preguntas p{margin:0;font:italic 400 3.05cqw/1.55 Lora,Georgia,serif;color:var(--rojo)}
+.carta-imagen{display:block;width:100%;margin-top:3cqw}
+.confidencial{position:absolute;z-index:1;right:6%;bottom:7%;border:.42cqw solid var(--rojo);color:var(--rojo);font:700 2.5cqw Oswald,"Arial Narrow",sans-serif;padding:.4cqw 1.4cqw;text-transform:uppercase;letter-spacing:.03em;transform:rotate(-2deg)}
+.carta-num{position:absolute;z-index:1;left:8%;bottom:6.5%;font:1.7cqw "Special Elite",monospace;color:rgba(70,45,22,.62)}
+
+/* ---------- carta sellada ---------- */
+.sobre{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.35;border-radius:4px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2cqw;padding-bottom:11%;
+  background:linear-gradient(165deg,#cfab72,#a98450 70%,#977443);color:#3a2414;font-family:"Special Elite",monospace;
+  box-shadow:inset 0 0 0 .5cqw rgba(0,0,0,.08),0 14px 18px rgba(0,0,0,.4)}
+.sobre .sobre-solapa{position:absolute;left:0;right:0;top:0;height:56%;clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(180deg,#d9b780,#b8935b);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.sobre .sello{position:absolute;left:50%;top:56%;width:18cqw;height:auto;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.35))}
+.sobre b{position:relative;font:600 6.2cqw/1.1 Fraunces,Georgia,serif;text-align:center;padding:0 6cqw}
+.sobre span{position:relative;font-size:3.6cqw;letter-spacing:.08em;text-transform:uppercase;color:#6a1418}
+.sobre .sobre-num{position:absolute;right:5%;bottom:5%;font-size:3.2cqw;color:rgba(58,36,20,.7);letter-spacing:0;text-transform:none}
+
+/* ---------- el cajón ---------- */
+.cajon{position:relative;max-width:1180px;margin:clamp(36px,6vw,64px) auto 0}
+.cajon-interior{height:0;overflow:hidden;transition:height .85s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(#170d06,#2a180d);border:12px solid #4e2f1b;border-bottom:0;border-radius:10px 10px 0 0;
+  box-shadow:inset 0 22px 34px rgba(0,0,0,.75),inset 0 -8px 14px rgba(0,0,0,.45)}
+.cajon.abierto .cajon-interior{height:340px}
+.cajon:not(.abierto) .cajon-interior{border-width:0}
+.fichas{list-style:none;margin:0;padding:34px 26px 0;display:flex;gap:16px;overflow-x:auto;align-items:flex-end;height:100%;scrollbar-width:thin;scrollbar-color:#6b4226 transparent}
+.fichas li{flex:none;transform:translateY(130%) rotate(var(--giro));transition:transform .75s cubic-bezier(.2,.9,.25,1.1) var(--retraso)}
+.cajon.abierto .fichas li{transform:translateY(16px) rotate(var(--giro))}
+.ficha{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;transition:transform .28s ease}
+.ficha:hover,.ficha:focus-visible{transform:translateY(-22px) rotate(calc(var(--giro) * -1))}
+.ficha:focus-visible{outline:2px solid #e2bd6e;outline-offset:6px}
+.ficha-pestana{align-self:flex-start;margin:0 0 -4px 14px;padding:6px 12px 10px;border-radius:8px 8px 0 0;background:#ead4a6;color:#6a1418;
+  font:13px "Special Elite",monospace;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 -3px 6px rgba(0,0,0,.25)}
+.ficha-mini{display:block;width:250px}
+.cajon-frente{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap;padding:24px 20px;
+  border-radius:0 0 12px 12px;border-top:3px solid #241409;
+  background:repeating-linear-gradient(91deg,rgba(0,0,0,.08) 0 2px,transparent 2px 16px),linear-gradient(#72462a,#4e2f1b);
+  box-shadow:0 26px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.08),inset 0 -5px 0 rgba(0,0,0,.25)}
+.cajon:not(.abierto) .cajon-frente{border-radius:12px;border-top:0}
+.cajon-etiqueta{border:4px solid var(--bronce);border-radius:3px;background:#efe3c8;padding:6px 20px 8px;text-align:center;color:#3a2414;box-shadow:0 3px 5px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.15)}
+.cajon-etiqueta span{display:block;font:.72rem "Special Elite",monospace;letter-spacing:.2em;text-transform:uppercase;color:#7a1418}
+.cajon-etiqueta b{display:block;font:600 1.15rem Fraunces,Georgia,serif}
+.cajon-tirador{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 8px;border:0;background:none;cursor:pointer;color:var(--crema);font:500 .95rem Fraunces,Georgia,serif}
+.cajon-tirador span{display:block;width:130px;height:20px;border-radius:10px;background:linear-gradient(#ecd08e,#a17f40 70%,#7c5f2c);
+  box-shadow:0 4px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .2s,box-shadow .2s}
+.cajon-tirador:hover span,.cajon-tirador:focus-visible span{transform:translateY(2px);box-shadow:0 2px 4px rgba(0,0,0,.5),0 0 16px rgba(236,208,142,.55),inset 0 1px 0 rgba(255,255,255,.65)}
+
+/* ---------- la ruta: hilo rojo ---------- */
+.ruta{position:relative;max-width:1180px;margin:46px auto 0;overflow-x:auto;padding-bottom:6px}
+.ruta-hilo{position:absolute;left:0;top:0;width:100%;min-width:760px;height:60px;pointer-events:none}
+.ruta-hilo path{fill:none;stroke:#b3232a;stroke-width:2.4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.ruta ol{position:relative;list-style:none;margin:0;padding:0;display:grid;min-width:760px}
+.ruta li button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 4px;border:0;background:none;cursor:pointer;color:#e2d2b4}
+.chincheta{width:34px;height:34px;margin-top:13px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 .9rem Fraunces,Georgia,serif;
+  background:radial-gradient(circle at 35% 30%,#a1968a,#4d433b);box-shadow:0 4px 8px rgba(0,0,0,.55);transition:transform .2s}
+.ruta .con-carta .chincheta{background:radial-gradient(circle at 35% 30%,#e35a5f,#8e1418)}
+.ruta li button:hover .chincheta,.ruta li button:focus-visible .chincheta{transform:scale(1.15)}
+.ruta-nombre{font:.78rem/1.3 "Special Elite",monospace;text-align:center;max-width:130px}
+
+/* ---------- el visor de la carta ---------- */
+.visor{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:56px 16px 20px;overflow:auto;
+  background:rgba(14,8,4,.8);backdrop-filter:blur(6px);animation:exp-aparece .3s ease both}
+.visor-caja{position:relative;width:min(900px,94vw);animation:exp-sacar .55s cubic-bezier(.2,.9,.25,1.12) both}
+.visor-cerrar{position:absolute;right:0;top:-48px;width:40px;height:40px;border:1px solid rgba(243,230,204,.3);background:rgba(20,12,6,.6);color:var(--crema);font-size:1rem;cursor:pointer}
+.visor-cerrar:hover{border-color:#e2bd6e;color:#e2bd6e}
+.visor-sellada{display:flex;flex-direction:column;align-items:center;gap:18px}
+.visor-sellada .sobre{width:min(520px,88vw)}
+.visor-sellada p{max-width:480px;margin:0;text-align:center;font:italic 1rem/1.55 Lora,Georgia,serif;color:#e2d2b4}
+.visor-mandos{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px}
+.visor-mandos>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,230,204,.35);background:rgba(20,12,6,.6);color:var(--crema);font-size:1.15rem;cursor:pointer}
+.visor-mandos>button:hover:not(:disabled){border-color:#e2bd6e;color:#e2bd6e}
+.visor-mandos>button:disabled{opacity:.3;cursor:default}
+.ir{display:inline-block;padding:13px 24px;border-radius:3px;background:var(--rojo);color:#fbeee6;font:600 1rem Fraunces,Georgia,serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.45);transition:background .2s,transform .2s}
+.ir:hover{background:#c1252c;transform:translateY(-1px)}
+.ir.pendiente{background:transparent;border:1px dashed rgba(243,230,204,.4);color:#cdbb98;box-shadow:none;font-style:italic}
+@keyframes exp-aparece{from{opacity:0}to{opacity:1}}
+@keyframes exp-sacar{from{opacity:0;transform:translateY(46px) rotate(-3deg) scale(.92)}to{opacity:1;transform:none}}
+
+/* ---------- pie ---------- */
+.exp-pie{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1180px;margin:56px auto 0;padding-top:22px;border-top:1px solid rgba(243,230,204,.12);color:#bfa983;font-size:.88rem}
+.exp-pie p{margin:0;flex:1;min-width:240px}
+.exp-pie a{color:#e9c77b;white-space:nowrap}
+.exp-pie .sello{flex:none}
+
+@media (max-width:900px){
+  .estuche{position:relative;right:auto;top:auto;display:block;width:min(340px,80vw);margin:0 auto 22px;transform:rotate(2deg)}
+  .lupa{display:none}
+  .cajon.abierto .cajon-interior{height:300px}
+  .ficha-mini{width:210px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cajon-interior,.fichas li,.ficha,.visor,.visor-caja{transition:none;animation:none}
+}
+
+/* ============ Objetos del escritorio (ilustraciones nuevas) ============ */
+.mesa{position:absolute;inset:0;pointer-events:none}
+.mesa svg,.mesa span{position:absolute}
+.estuche{right:clamp(16px,4vw,80px);top:clamp(24px,3.6vw,52px);width:min(440px,37vw);transform:rotate(3deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.lupa{right:calc(clamp(16px,4vw,80px) + min(440px,37vw) - 96px);top:clamp(190px,19vw,280px);width:118px;transform:rotate(-14deg);filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+.libreta{right:clamp(40px,7vw,140px);top:clamp(232px,23vw,330px);width:clamp(150px,13vw,190px);transform:rotate(6deg);filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.pluma{right:clamp(190px,17vw,280px);top:clamp(380px,33vw,470px);width:clamp(150px,13vw,200px);transform:rotate(-8deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.mancha-cafe{right:clamp(230px,22vw,350px);top:clamp(250px,22vw,330px);width:96px;height:96px;border-radius:50%;
+  box-shadow:inset 0 0 0 5px rgba(70,35,12,.32),inset 0 0 0 9px rgba(70,35,12,.1);background:radial-gradient(circle,rgba(70,35,12,.08) 55%,transparent 70%)}
+@media (min-width:901px){.exp-cabeza{min-height:clamp(400px,36vw,520px)}}
+
+/* cajón: forro de fieltro, esquineros, bocallave y tirador de concha */
+.cajon-interior{background:radial-gradient(ellipse at 50% 0%,#2a4535,#15261c 70%);border-color:#4e2f1b}
+.cajon-frente{padding-inline:64px}
+.esquinero{position:absolute;width:30px;height:30px;background:linear-gradient(135deg,#f1d793,#b8913f 55%,#6f521f);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.esquinero.si{left:0;top:0;clip-path:polygon(0 0,100% 0,100% 28%,28% 28%,28% 100%,0 100%)}
+.esquinero.sd{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,72% 28%,0 28%)}
+.esquinero.ii{left:0;bottom:0;clip-path:polygon(0 0,28% 0,28% 72%,100% 72%,100% 100%,0 100%)}
+.esquinero.id{right:0;bottom:0;clip-path:polygon(72% 0,100% 0,100% 100%,0 100%,0 72%,72% 72%)}
+.cajon.abierto .esquinero.si,.cajon.abierto .esquinero.sd{display:none}
+.bocallave{position:absolute;right:26px;top:50%;width:22px;transform:translateY(-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.tirador-concha{display:block;width:124px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55));transition:transform .2s,filter .2s}
+.cajon-tirador:hover .tirador-concha,.cajon-tirador:focus-visible .tirador-concha{transform:translateY(2px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(236,208,142,.5))}
+
+/* sobre: cordón con botones y matasellos */
+.sobre-cordon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sobre .matasellos{position:absolute;left:7%;top:9%;width:21cqw;height:21cqw;border-radius:50%;display:grid;place-items:center;text-align:center;
+  border:.5cqw double rgba(106,20,24,.55);color:rgba(106,20,24,.6);font:2.9cqw/1.1 "Special Elite",monospace;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-14deg)}
+
+@media (max-width:900px){
+  .mesa{position:relative;inset:auto;height:clamp(200px,52vw,330px);margin-bottom:12px}
+  .estuche{left:50%;right:auto;top:0;width:min(400px,86vw);transform:translateX(-50%) rotate(2deg)}
+  .lupa{display:block;left:6%;right:auto;top:auto;bottom:0;width:84px}
+  .libreta,.pluma,.mancha-cafe{display:none}
+}

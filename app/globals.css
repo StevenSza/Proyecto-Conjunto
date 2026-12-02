@@ -1,0 +1,6 @@
+*{box-sizing:border-box}
+html,body{margin:0;background:#1c120b;color:#f3e6cc;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #d4af5a;outline-offset:2px}
