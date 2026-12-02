@@ -25,7 +25,7 @@ function Visor({ i, onCerrar, onIr }) {
   });
 
   const boton = m.link
-    ? <a className="ir" href={m.link} target="_blank" rel="noreferrer">Ir al {m.museo} →</a>
+    ? <a className="ir" href={m.link} target="_blank" rel="noreferrer" aria-label={`Ir a la página: ${m.museo}`}>Ir a su página →</a>
     : <span className="ir pendiente">Enlace pendiente</span>;
 
   return (

@@ -35,9 +35,12 @@ export function Sello({ tam = 86 }) {
 
 export default function Carta({ m, n, semilla = 1, grande = false }) {
   const c = m.carta;
+  // los textos largos (más de unos 380 caracteres) usan letra un poco más pequeña
+  const larga = (c?.razon || []).join(" ").length > 380;
+  const clases = ["carta", c?.letra === "mano" ? "manuscrita" : "", larga ? "larga" : ""].filter(Boolean).join(" ");
   return (
     <div className={`carta-sombra ${grande ? "grande" : ""}`}>
-      <article className="carta" style={{ clipPath: bordeRasgado(semilla) }} aria-label={`Carta del ${m.museo}`}>
+      <article className={clases} style={{ clipPath: bordeRasgado(semilla) }} aria-label={`Carta: ${m.museo}`}>
         <svg className="carta-grietas" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
           {[22, 31, 47, 63, 74].map((x, i) => (
             <path key={x} d={`M${x} 0 q ${i % 2 ? 1.5 : -1.5} 8 0 14 t ${i % 2 ? -1 : 1} 14`} />
@@ -52,7 +55,7 @@ export default function Carta({ m, n, semilla = 1, grande = false }) {
             <b>{m.museo}</b>
             {m.lema && <span>{m.lema}</span>}
           </div>
-          <h3 className="carta-razon">Razón de ser</h3>
+          <h3 className="carta-razon">{c?.titulo || "Razón de ser"}</h3>
         </header>
 
         {c?.imagen ? (
@@ -65,6 +68,7 @@ export default function Carta({ m, n, semilla = 1, grande = false }) {
             <div className="carta-preguntas">
               {c.preguntas.map((q, i) => <p key={i}>{q}</p>)}
             </div>
+            {c.firma && <p className="carta-firma">{c.firma}</p>}
           </>
         )}
         <span className="confidencial">Confidential</span>

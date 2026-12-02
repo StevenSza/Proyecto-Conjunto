@@ -38,6 +38,16 @@
 .carta-texto p{margin:0;font:italic 400 3.05cqw/1.66 Lora,Georgia,serif}
 .carta-preguntas{position:relative;z-index:1;margin-top:3.4cqw;text-align:center;padding-right:12cqw}
 .carta-preguntas p{margin:0;font:italic 400 3.05cqw/1.55 Lora,Georgia,serif;color:var(--rojo)}
+/* firma, textos largos, letra manuscrita y cartas que crecen en el visor */
+.carta-firma{position:relative;z-index:1;margin:2.2cqw 0 0;padding-right:4cqw;text-align:right;font:italic 400 2.7cqw Lora,Georgia,serif}
+.carta.larga .carta-texto{margin-top:4cqw}
+.carta.larga .carta-texto p{font-size:2.55cqw;line-height:1.5;margin-bottom:1.3cqw}
+.carta.larga .carta-preguntas{margin-top:1.6cqw}
+.carta.larga .carta-preguntas p{font-size:2.6cqw}
+.carta.manuscrita .carta-texto p{font:500 3.9cqw/1.4 Caveat,"Segoe Print",cursive}
+.carta.manuscrita.larga .carta-texto p{font-size:3.35cqw;line-height:1.38;margin-bottom:.9cqw}
+.carta.manuscrita .carta-preguntas p{font:500 3.8cqw/1.35 Caveat,"Segoe Print",cursive}
+.carta-sombra.grande .carta{aspect-ratio:auto;min-height:calc(100cqw / 1.35);padding-bottom:12cqw}
 .carta-imagen{display:block;width:100%;margin-top:3cqw}
 .confidencial{position:absolute;z-index:1;right:6%;bottom:7%;border:.42cqw solid var(--rojo);color:var(--rojo);font:700 2.5cqw Oswald,"Arial Narrow",sans-serif;padding:.4cqw 1.4cqw;text-transform:uppercase;letter-spacing:.03em;transform:rotate(-2deg)}
 .carta-num{position:absolute;z-index:1;left:8%;bottom:6.5%;font:1.7cqw "Special Elite",monospace;color:rgba(70,45,22,.62)}
