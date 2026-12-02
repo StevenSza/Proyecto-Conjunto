@@ -12,12 +12,8 @@
 //      letra     → "mano" para letra manuscrita, como en la carta original (opcional)
 //    También se puede usar una imagen de la carta: carta: { imagen: "expediente/oro.png" }.
 
-// Página del Museo Nacional (nuestro grupo). Mientras se trabaja en el computador
-// apunta al servidor local del museo; al publicar, a su dirección en internet.
-const MUSEO_NACIONAL =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:3000/"
-    : "https://stevensza.github.io/museo-censurado/";
+// Página del Museo Nacional (nuestro grupo), publicada en Vercel
+const MUSEO_NACIONAL = "https://museo-censurado.vercel.app/";
 
 export const EXPEDIENTE = {
   titulo: "La espada de Bolívar",
