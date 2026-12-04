@@ -150,7 +150,7 @@ export const RUTA = [
     museo: "Museo de Personajes",
     art: "el",
     lema: null,
-    link: null,
+    link: "https://ximenaflechas8a.github.io/museo-colombia/",
     carta: {
       numero: "VI",
       titulo: "El santuario definitivo",
