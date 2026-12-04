@@ -32,8 +32,7 @@ export const RUTA = [
     museo: "Museo Arqueológico",
     art: "el",
     lema: "Casa del Marqués de San Jorge",
-    // proyecto en StackBlitz: tarda un poco en abrir porque se instala en el navegador de quien lo visita
-    link: "https://stackblitz.com/edit/vitejs-vite-xhihadnn?file=index.html",
+    link: "https://chipper-khapse-19f35b.netlify.app/",
     // Carta de inicio: el documento del grupo no trae una para el primer museo.
     // Este texto es provisional (escrito para la página); el equipo puede cambiarlo.
     carta: {
