@@ -52,7 +52,7 @@ export const RUTA = [
     museo: "MAMBO",
     art: "el",
     lema: "Museo de Arte Moderno de Bogotá",
-    link: "https://superlative-dusk-bf0a79.netlify.app",
+    link: "https://sweet-malasada-743ee2.netlify.app/",
     carta: {
       numero: "I",
       titulo: "El origen y la profecía",
