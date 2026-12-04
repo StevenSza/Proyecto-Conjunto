@@ -40,11 +40,24 @@ export function Sello({ tam = 86, color = "#a3191f" }) {
   );
 }
 
+// Un párrafo de la carta: texto normal, o { titulo }, { cita } o { nota }
+function Parrafo({ p }) {
+  if (typeof p === "string") return <p>{p}</p>;
+  if (p.titulo) return <p className="t-titulo">{p.titulo}</p>;
+  if (p.cita) return <p className="t-cita">{p.cita}</p>;
+  return <p className="t-nota">{p.nota}</p>;
+}
+const plano = (p) => (typeof p === "string" ? p : p.titulo || p.cita || p.nota || "");
+const enMuseo = (m) => (m.art ? `en ${m.art} ${m.museo}` : `en ${m.museo}`);
+
 export default function Carta({ m, n, semilla = 1, grande = false }) {
   const c = m.carta;
   // los textos largos (más de unos 380 caracteres) usan letra un poco más pequeña
-  const larga = (c?.razon || []).join(" ").length > 380;
-  const clases = ["carta", c?.letra === "mano" ? "manuscrita" : "", larga ? "larga" : ""].filter(Boolean).join(" ");
+  const larga = (c?.razon || []).map(plano).join(" ").length > 380;
+  const letra = { mano: "manuscrita", maquina: "maquina" }[c?.letra] || "";
+  const clases = ["carta", letra, larga ? "larga" : ""].filter(Boolean).join(" ");
+  const remitente = c?.de || m.museo;
+  const remitenteLema = c?.de ? c.deLema : m.lema;
   return (
     <div className={`carta-sombra ${grande ? "grande" : ""}`}>
       <article className={clases} style={{ clipPath: bordeRasgado(semilla) }} aria-label={`Carta: ${m.museo}`}>
@@ -59,23 +72,33 @@ export default function Carta({ m, n, semilla = 1, grande = false }) {
         <header className="carta-cabeza">
           <Sello tam={grande ? 96 : 64} />
           <div className="sello-museo">
-            <b>{m.museo}</b>
-            {m.lema && <span>{m.lema}</span>}
+            <b>{remitente}</b>
+            {remitenteLema && <span>{remitenteLema}</span>}
           </div>
-          <h3 className="carta-razon">{c?.titulo || "Razón de ser"}</h3>
+          <h3 className="carta-razon">{c?.numero && <small>Carta {c.numero}</small>}{c?.titulo || "Razón de ser"}</h3>
         </header>
+        {(c?.para || c?.fecha) && (
+          <p className="carta-meta">
+            {c.para ? <span>Para: {c.para}</span> : <span />}
+            {c.fecha && <span>{c.fecha}</span>}
+          </p>
+        )}
+        {c?.subtitulo && <p className="carta-subtitulo">{c.subtitulo}</p>}
 
         {c?.imagen ? (
           <img className="carta-imagen" src={c.imagen} alt={`Carta del ${m.museo}`} />
         ) : (
           <>
             <div className="carta-texto">
-              {c.razon.map((l, i) => <p key={i}>{l}</p>)}
+              {c.razon.map((p, i) => <Parrafo key={i} p={p} />)}
             </div>
-            <div className="carta-preguntas">
-              {c.preguntas.map((q, i) => <p key={i}>{q}</p>)}
-            </div>
+            {c.preguntas?.length > 0 && (
+              <div className="carta-preguntas">
+                {c.preguntas.map((q, i) => <p key={i}>{q}</p>)}
+              </div>
+            )}
             {c.firma && <p className="carta-firma">{c.firma}</p>}
+            {m.link !== undefined && <p className="carta-sigue">Continúa la historia {enMuseo(m)}</p>}
           </>
         )}
         <span className="confidencial">Confidential</span>
@@ -119,7 +142,7 @@ export function Sobre({ m, n, estado = "cerrado", children }) {
       </span>
       <span className="sobre-rotulo">
         <b>{m.museo}</b>
-        <small>{llego ? "Confidencial" : "Aún no llega"}</small>
+        <small>{llego ? `De: ${m.carta.de || "el expediente"}` : "Aún no llega"}</small>
       </span>
       {e.estampilla && (
         <span className="estampilla" aria-hidden="true">

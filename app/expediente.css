@@ -40,6 +40,8 @@
 .carta.larga{--t:2.55cqw;--tp:2.6cqw}
 .carta.manuscrita{--t:3.9cqw;--tp:3.8cqw}
 .carta.manuscrita.larga{--t:3.35cqw}
+.carta.maquina{--t:2.7cqw;--tp:2.7cqw}
+.carta.maquina.larga{--t:2.3cqw}
 .carta-texto p{margin:0;font:italic 400 calc(var(--t) * var(--escala,1))/1.66 Lora,Georgia,serif}
 .carta-preguntas{position:relative;z-index:1;margin-top:3.4cqw;text-align:center;padding-right:12cqw}
 .carta-preguntas p{margin:0;font:italic 400 calc(var(--tp) * var(--escala,1))/1.55 Lora,Georgia,serif;color:var(--rojo)}
@@ -52,6 +54,18 @@
 .carta.manuscrita.larga .carta-texto p{line-height:1.38;margin-bottom:.9cqw}
 .carta.manuscrita .carta-preguntas p{font-family:Caveat,"Segoe Print",cursive;font-style:normal;font-weight:500;line-height:1.35}
 .carta-sombra.grande .carta{aspect-ratio:auto;padding-bottom:10cqw}
+/* encabezado de las cartas de la cadena: número, destinatario, fecha y párrafos especiales */
+.carta-razon small{display:block;margin-bottom:.4cqw;font-size:.62em;letter-spacing:.24em;color:rgba(122,20,24,.75)}
+.carta-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:1cqw 3cqw;flex-wrap:wrap;margin:3cqw 0 0;
+  font:calc(1.95cqw * var(--escala,1))/1.3 "Special Elite",monospace;color:rgba(58,36,20,.82)}
+.carta-subtitulo{position:relative;z-index:1;margin:1.2cqw 0 0;font:italic calc(2.1cqw * var(--escala,1))/1.3 Lora,Georgia,serif;color:var(--rojo)}
+.carta-meta + .carta-texto,.carta-subtitulo + .carta-texto{margin-top:2cqw}
+.carta-texto .t-titulo{margin:1cqw 0 .4cqw;font:700 calc(2.3cqw * var(--escala,1)) Oswald,"Arial Narrow",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo)}
+.carta-texto .t-cita{padding-left:2.4cqw;border-left:.35cqw solid rgba(163,25,31,.45)}
+.carta-texto .t-nota{font-size:calc(var(--t) * var(--escala,1) * .82);opacity:.85}
+.carta.maquina .carta-texto p{font-family:"Special Elite","Courier New",monospace;font-style:normal;line-height:1.55}
+.carta-sigue{position:relative;z-index:1;margin:2cqw 0 0;padding:0 26cqw 0 7cqw;font:italic calc(2.6cqw * var(--escala,1))/1.4 Lora,Georgia,serif;color:var(--rojo)}
+.carta-sigue::after{content:" →"}
 /* en pantallas anchas las cartas largas van en dos columnas: así caben sin scroll con letra más grande */
 @media (min-width:900px) and (min-aspect-ratio:5/4){
   .carta-sombra.grande .carta.larga .carta-texto{columns:2;column-gap:5cqw}
@@ -64,7 +78,7 @@
 .carta-sombra.grande .carta.larga .carta-preguntas{margin-top:1cqw}
 .carta-sombra.grande .carta.larga .carta-firma{margin-top:.8cqw;padding-right:27cqw}
 .carta-sombra.grande .carta.larga .carta-preguntas{padding:0 10cqw}
-.carta-sombra.grande .carta.larga .cinta.abajo{bottom:1.5%}
+.carta-sombra.grande .carta.larga .cinta.abajo{bottom:-1%;left:-2%}
 .carta-imagen{display:block;width:100%;margin-top:3cqw}
 .confidencial{position:absolute;z-index:1;right:6%;bottom:7%;border:.42cqw solid var(--rojo);color:var(--rojo);font:700 2.5cqw Oswald,"Arial Narrow",sans-serif;padding:.4cqw 1.4cqw;text-transform:uppercase;letter-spacing:.03em;transform:rotate(-2deg)}
 .carta-num{position:absolute;z-index:1;left:8%;bottom:6.5%;font:1.7cqw "Special Elite",monospace;color:rgba(70,45,22,.62)}
@@ -343,3 +357,14 @@
 @media (prefers-reduced-motion:reduce){
   .sobre *,.despliega{animation:none!important;transition:none!important}
 }
+
+/* aviso: "antes de ir a este museo, visita el anterior" */
+.aviso{margin-top:16px;padding:14px 18px;border:1px solid rgba(226,189,110,.5);border-radius:8px;background:rgba(30,18,9,.94);color:#f3e6cc;text-align:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);animation:exp-aparece .25s ease both}
+.aviso p{margin:0 0 12px;font:italic 1rem/1.5 Lora,Georgia,serif}
+.aviso p b{font:600 1rem Fraunces,Georgia,serif;color:#e2bd6e}
+.aviso-botones{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.aviso .ir{padding:10px 18px;font-size:.95rem}
+.ir.secundario{background:transparent;border:1px solid rgba(243,230,204,.45);box-shadow:none}
+.ir.secundario:hover{background:rgba(243,230,204,.08)}
+.aviso-leer{padding:8px 10px;border:0;background:none;color:#e2bd6e;font:500 .95rem Fraunces,Georgia,serif;text-decoration:underline;cursor:pointer}

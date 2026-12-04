@@ -5,26 +5,27 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Carta, { Sello, Sobre } from "./Carta";
 import { Tirador } from "./Ilustraciones";
 import Mesa3D from "./Mesa3D";
-import { EXPEDIENTE, RUTA } from "../data/expediente";
+import { EXPEDIENTE, RUTA, alMuseo } from "../data/expediente";
 
-// Cartas ya abiertas por quien visita (solo en su navegador; si no hay almacenamiento, empiezan cerradas)
-const LLAVE = "expediente-espada:leidas";
-function useLeidas() {
-  const [leidas, setLeidas] = useState([]);
+// Listas que se recuerdan en el navegador de quien visita (cartas abiertas, museos visitados).
+// Si no hay almacenamiento, empiezan vacías y la página funciona igual.
+function useLista(llave) {
+  const [lista, setLista] = useState([]);
   useEffect(() => {
     try {
-      const v = JSON.parse(localStorage.getItem(LLAVE) || "[]");
-      if (Array.isArray(v)) setLeidas(v);
+      const v = JSON.parse(localStorage.getItem(llave) || "[]");
+      if (Array.isArray(v)) setLista(v);
     } catch {}
-  }, []);
-  const marcar = useCallback((museo) => setLeidas((l) => {
+  }, [llave]);
+  const agregar = useCallback((museo) => setLista((l) => {
     if (l.includes(museo)) return l;
-    const nuevas = [...l, museo];
-    try { localStorage.setItem(LLAVE, JSON.stringify(nuevas)); } catch {}
-    return nuevas;
-  }), []);
-  return [leidas, marcar];
+    const nueva = [...l, museo];
+    try { localStorage.setItem(llave, JSON.stringify(nueva)); } catch {}
+    return nueva;
+  }), [llave]);
+  return [lista, agregar];
 }
+const elMuseo = (m) => (m.art ? `${m.art} ${m.museo}` : m.museo);
 
 // Primero el sobre cerrado; al tocarlo se rompe el lacre, se levanta la solapa y sale la carta
 function CartaEnSobre({ m, n, leida, onLeer }) {
@@ -87,7 +88,7 @@ function useCartaQueQuepa(caja, i) {
   }, [caja, i]);
 }
 
-function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
+function Visor({ i, leidas, onLeer, visitados, onVisitar, onCerrar, onIr }) {
   const m = RUTA[i];
   const caja = useRef();
   useCartaQueQuepa(caja, i);
@@ -106,8 +107,18 @@ function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
     return () => { window.removeEventListener("keydown", tecla); document.body.style.overflow = previo; };
   });
 
+  // Se puede ir a cualquier museo, pero si aún no pasó por el anterior, primero sale un aviso
+  const [aviso, setAviso] = useState(false);
+  useEffect(() => setAviso(false), [i]);
+  const previo = i > 0 ? RUTA[i - 1] : null;
+  const falta = Boolean(previo?.link) && !visitados.includes(previo.museo);
+  const ir = (e) => {
+    if (falta && !aviso) { e.preventDefault(); setAviso(true); return; }
+    setAviso(false);
+    onVisitar(m.museo);
+  };
   const boton = m.link
-    ? <a className="ir" href={m.link} target="_blank" rel="noreferrer" aria-label={`Ir a la página: ${m.museo}`}>Ir a su página →</a>
+    ? <a className="ir" href={m.link} target="_blank" rel="noreferrer" onClick={ir} aria-label={`Continúa la historia: ir ${alMuseo(m)}`}>Continúa la historia →</a>
     : <span className="ir pendiente">Enlace pendiente</span>;
 
   return (
@@ -118,6 +129,16 @@ function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
           <div className="visor-sellada">
             <Sobre m={m} n={i + 1} />
             <p>Esta carta todavía no llega al expediente. Cuando el equipo del {m.museo} la entregue, aparecerá aquí.</p>
+          </div>
+        )}
+        {aviso && (
+          <div className="aviso" role="alert">
+            <p><b>Antes de ir {alMuseo(m)}…</b> La espada llega aquí después de pasar por {elMuseo(previo)}. Te recomendamos ir primero allá, para no perderte la historia.</p>
+            <div className="aviso-botones">
+              <a className="ir" href={previo.link} target="_blank" rel="noreferrer" onClick={() => { onVisitar(previo.museo); setAviso(false); }}>Ir primero {alMuseo(previo)}</a>
+              <a className="ir secundario" href={m.link} target="_blank" rel="noreferrer" onClick={ir}>Ir de todas formas</a>
+              <button className="aviso-leer" onClick={() => onIr(i - 1)}>Leer su carta</button>
+            </div>
           </div>
         )}
         <div className="visor-mandos">
@@ -133,7 +154,8 @@ function Visor({ i, leidas, onLeer, onCerrar, onIr }) {
 export default function Expediente() {
   const [abierto, setAbierto] = useState(false);
   const [sel, setSel] = useState(null);
-  const [leidas, marcarLeida] = useLeidas();
+  const [leidas, marcarLeida] = useLista("expediente-espada:leidas");
+  const [visitados, marcarVisitado] = useLista("expediente-espada:visitados");
   const abrir = useCallback((i) => { setAbierto(true); setSel(i); }, []);
   const conCarta = RUTA.filter((m) => m.carta).length;
 
@@ -180,10 +202,10 @@ export default function Expediente() {
 
       <footer className="exp-pie">
         <Sello tam={40} />
-        <p>Proyecto de Historia y Cultura Colombiana. Cada carta la escribió el equipo de guion de su museo; el recorrido sigue el orden de la espada.</p>
+        <p>Proyecto de Historia y Cultura Colombiana. Las cartas forman una cadena: cada museo le cuenta al siguiente por qué la espada viaja hasta allá.</p>
       </footer>
 
-      {sel !== null && <Visor i={sel} leidas={leidas} onLeer={marcarLeida} onCerrar={() => setSel(null)} onIr={setSel} />}
+      {sel !== null && <Visor i={sel} leidas={leidas} onLeer={marcarLeida} visitados={visitados} onVisitar={marcarVisitado} onCerrar={() => setSel(null)} onIr={setSel} />}
     </main>
   );
 }
